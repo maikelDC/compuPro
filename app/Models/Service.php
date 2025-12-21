@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\MoneyCast;
 use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
@@ -9,8 +10,12 @@ class Service extends Model
     protected $fillable = [
         'equipment_id',
         'description',
-        'status',
-        'cost',
+        'details',
+        'price',
+    ];
+
+    protected $casts = [
+        'price' => MoneyCast::class,
     ];
 
     public function equipment()

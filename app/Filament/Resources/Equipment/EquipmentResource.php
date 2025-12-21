@@ -2,87 +2,64 @@
 
 namespace App\Filament\Resources\Equipment;
 
-use App\Filament\Resources\Equipment\Pages\ManageEquipment;
+use App\Filament\Resources\Equipment\Pages\CreateEquipment;
+use App\Filament\Resources\Equipment\Pages\EditEquipment;
+use App\Filament\Resources\Equipment\Pages\ListEquipment;
+use App\Filament\Resources\Equipment\Pages\ViewEquipment;
+use App\Filament\Resources\Equipment\RelationManagers\ServicesRelationManager;
+use App\Filament\Resources\Equipment\Schemas\EquipmentForm;
+use App\Filament\Resources\Equipment\Schemas\EquipmentInfolist;
+use App\Filament\Resources\Equipment\Tables\EquipmentTable;
 use App\Models\Equipment;
+use App\Models\Service;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class EquipmentResource extends Resource
 {
     protected static ?string $model = Equipment::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-computer-desktop';
 
     protected static ?string $recordTitleAttribute = 'type';
 
+    public static function getModelLabel(): string
+    {
+        return __('Equipment');
+    }
+
     public static function form(Schema $schema): Schema
     {
-        return $schema
-            ->components([
-                TextInput::make('type')
-                    ->required(),
-                TextInput::make('brand'),
-                TextInput::make('model'),
-                Textarea::make('issue_description')
-                    ->required()
-                    ->columnSpanFull(),
-                TextInput::make('client_id')
-                    ->required()
-                    ->numeric(),
-            ]);
+        return EquipmentForm::configure($schema);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return EquipmentInfolist::configure($schema);
     }
 
     public static function table(Table $table): Table
     {
-        return $table
-            ->recordTitleAttribute('type')
-            ->columns([
-                TextColumn::make('type')
-                    ->searchable(),
-                TextColumn::make('brand')
-                    ->searchable(),
-                TextColumn::make('model')
-                    ->searchable(),
-                TextColumn::make('client_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+        return EquipmentTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+           ServicesRelationManager::class,
+        ];
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => ManageEquipment::route('/'),
+            'index' => ListEquipment::route('/'),
+            'create' => CreateEquipment::route('/create'),
+            'view' => ViewEquipment::route('/{record}'),
+            'edit' => EditEquipment::route('/{record}/edit'),
         ];
     }
 }

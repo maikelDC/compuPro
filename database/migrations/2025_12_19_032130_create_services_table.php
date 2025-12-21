@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('equipment_id')->references('id')->on('equipment')->onDelete('cascade'); // Relación con la tabla de equipos
             $table->string('description'); // Descripción del servicio realizado
             $table->text('details')->nullable(); // Detalles adicionales del servicio
-            $table->decimal('price', 8, 2); // Precio del servicio
+            $table->unsignedInteger('price')->nullable(); // Precio del servicio
             $table->timestamps();
         });
     }

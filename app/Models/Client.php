@@ -11,7 +11,7 @@ class Client extends Model
         'email',
         'phone',
     ];
- 
+
     public function equipment()
     {
         return $this->hasMany(Equipment::class);

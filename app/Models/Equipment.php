@@ -11,6 +11,7 @@ class Equipment extends Model
         'brand',
         'model',
         'issue_description',
+        'client_id',
     ];
 
     public function client()
@@ -18,8 +19,10 @@ class Equipment extends Model
         return $this->belongsTo(Client::class);
     }
 
-    public function service()
+    public function services()
     {
         return $this->hasMany(Service::class);
     }
+
+    
 }

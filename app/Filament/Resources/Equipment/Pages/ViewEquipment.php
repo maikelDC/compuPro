@@ -3,17 +3,17 @@
 namespace App\Filament\Resources\Equipment\Pages;
 
 use App\Filament\Resources\Equipment\EquipmentResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ManageRecords;
+use Filament\Actions\EditAction;
+use Filament\Resources\Pages\ViewRecord;
 
-class ManageEquipment extends ManageRecords
+class ViewEquipment extends ViewRecord
 {
     protected static string $resource = EquipmentResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            EditAction::make(),
         ];
     }
 }

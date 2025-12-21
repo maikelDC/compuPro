@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('type');// Tipo de equipo (e.g., laptop, desktop, tablet, impresora)
             $table->string('brand')->nullable();// Marca del equipo
             $table->string('model')->nullable();
-            $table->text('issue_description');  // Descripción del problema
             $table->foreignId('client_id')->references('id')->on('clients')->onDelete('cascade'); // Relación con la tabla de clientes
             $table->timestamps();
         });
