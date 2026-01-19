@@ -30,6 +30,7 @@ class EquipmentForm
                             ->maxLength(255),
                         TextInput::make('phone')
                             ->label(__('Phone'))
+                            ->tel()
                             ->required()
                             ->maxLength(15),    
                     ]),
